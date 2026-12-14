@@ -8,6 +8,7 @@ on:
       - experimental
     paths:
       - "src/**"
+      - ".github/workflows/deploy.yml"
       - "config/purgecss.config.js"
       - "!docs/**"
       - "!README.md"
@@ -18,6 +19,7 @@ on:
       - experimental
     paths:
       - "src/**"
+      - ".github/workflows/deploy.yml"
       - "config/purgecss.config.js"
       - "!docs/**"
       - "!README.md"
