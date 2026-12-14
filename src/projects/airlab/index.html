@@ -1,0 +1,11 @@
+---
+# Permanent redirect for the unpublished AirLab project page.
+# It is kept out of the sitemap and marked noindex; only the target is indexed.
+# Delete this file if the project is published again, otherwise a real
+# /projects/airlab/ page would compete with it for the same URL.
+permalink: /projects/airlab/
+redirect_to: /projects/
+sitemap: false
+---
+
+{% include redirect.html %}

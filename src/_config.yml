@@ -9,10 +9,10 @@ last_name: Shikhare
 contact_note: >
   Email is the best way to reach me.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  A personal website for Ishayu Shikhare. Based on [*folio](https://github.com/bogoli/-folio) design.
+  Ishayu Shikhare studies Electrical and Computer Engineering at Carnegie Mellon, researching robot learning, sim-to-real adaptation, and legged locomotion.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>. Images by <a href="https://gemini.google.com/" target="_blank">Gemini</a>.
-keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
+keywords: Ishayu Shikhare, robotics, robot learning, sim-to-real, reinforcement learning, humanoid locomotion, quadrotor, Carnegie Mellon # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: assets/favicon/sloth.png # favicon image (use path like assets/favicon/sloth.png to avoid jekyll-imagemagick conversion; or filename in /assets/img/ for emoji)
 
@@ -71,8 +71,8 @@ max_width: 1040px
 # -----------------------------------------------------------------------------
 # Display links to the page with a preview object on social media.
 # see https://schema.org/docs/faq.html for more information
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
-serve_schema_org: false # Include Schema.org in the HTML head
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
+serve_schema_org: true # Include Schema.org in the HTML head
 og_image: # The site-wide (default for all links) Open Graph preview image
 
 # -----------------------------------------------------------------------------
