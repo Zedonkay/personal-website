@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ishayu Shikhare — mock, direction “Imprint”</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2ECE2; --paper-2:#E8E0D2; --paper-3:#DED4C3;
+  --ink:#1B211D; --ink-2:#555B54; --ink-3:#7C8079;
+  --rule:rgba(27,33,29,.16); --rule-strong:rgba(27,33,29,.42);
+  --forest:#24372C; --forest-2:#2E4537; --on-forest:#ECE5D8; --on-forest-2:rgba(236,229,216,.62);
+  --brass:#9A713C;
+  --wrap:1320px; --gutter:24px; --pad:60px;
+  --ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:Newsreader,Georgia,serif;font-optical-sizing:auto;font-size:18px;line-height:1.55;font-feature-settings:"onum","kern"}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.wrap{max-width:calc(var(--wrap) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}
+
+/* small caps label — the one "voice" for metadata */
+.sc{font-variant-caps:all-small-caps;font-feature-settings:"lnum","tnum","kern";letter-spacing:.075em;font-size:16px;line-height:1.3;color:var(--ink-2)}
+.ul{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:1px;transition:background-size .35s var(--ease)}
+.ul:hover{background-size:0 1px;background-position:100% 100%}
+.draw{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}
+.draw:hover{background-size:100% 1px}
+
+/* header */
+header.top{border-bottom:1px solid var(--rule)}
+header.top .wrap{display:flex;align-items:center;height:68px;gap:40px}
+.mark{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500;letter-spacing:-.005em}
+.mark img{width:22px;height:23px;object-fit:contain}
+nav.primary{margin-left:auto;display:flex;gap:30px;font-size:17px;color:var(--ink-2)}
+nav.primary a[aria-current]{color:var(--ink)}
+nav.primary a:hover{color:var(--ink)}
+.search{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:5px 8px 5px 14px;transition:border-color .2s}
+.search:hover{border-color:var(--rule-strong);color:var(--ink)}
+.search kbd{font-family:inherit;font-size:13px;border:1px solid var(--rule);border-radius:999px;padding:0 7px;line-height:20px}
+
+/* masthead */
+.dateline{display:flex;justify-content:space-between;padding:26px 0 0}
+h1.name{font-family:Fraunces,serif;font-weight:320;font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 1;font-size:min(calc((100vw - 2*var(--pad)) / 5.29),249px);line-height:.8;letter-spacing:-.045em;margin:14px 0 0 -.055em;white-space:nowrap}
+h1.name span{display:inline}
+h1.name .amp{font-style:italic;font-weight:300}
+
+.hero{margin-top:36px;align-items:start}
+.hero .lede{grid-column:1/span 4;padding-top:64px}
+.hero figure{grid-column:6/span 7}
+.lede p.big{font-size:23px;line-height:1.42;letter-spacing:-.003em;font-variation-settings:"opsz" 24}
+.lede p.big em{font-style:italic}
+dl.facts{margin-top:30px;border-top:1px solid var(--rule)}
+dl.facts div{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:13px 0;border-bottom:1px solid var(--rule)}
+dl.facts dt{padding-top:2px}
+dl.facts dd{font-size:17px;line-height:1.45}
+dl.facts dd a{font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-size:17px}
+
+figure.plate{position:relative}
+.plate .frame{position:relative;aspect-ratio:16/9;background:#2b2d2b;overflow:hidden}
+.plate video,.plate .frame img{width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.02)}
+.plate figcaption{display:grid;grid-template-columns:84px 1fr auto;gap:12px;padding-top:12px;font-size:16px;line-height:1.45;color:var(--ink-2)}
+.plate figcaption .sc{color:var(--ink)}
+.rec{display:flex;align-items:center;gap:8px}
+.rec i{width:7px;height:7px;border-radius:50%;background:#B4533A;animation:pulse 2.4s var(--ease) infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* sections */
+section.block{padding:112px 0 0}
+.rail{grid-column:1/span 3}
+.rail h2{font-family:Fraunces,serif;font-weight:360;font-variation-settings:"opsz" 96,"SOFT" 30,"WONK" 1;font-size:44px;line-height:1;letter-spacing:-.025em}
+.rail p{margin-top:16px;font-size:17px;color:var(--ink-2);max-width:26ch}
+.rail .sticky{position:sticky;top:32px}
+.main{grid-column:4/span 9}
+.kicker{display:flex;justify-content:space-between;border-top:1px solid var(--rule-strong);padding-top:10px;margin-bottom:40px}
+
+/* index of work */
+.preview{margin-top:28px;aspect-ratio:4/3;background:var(--paper-2);position:relative;overflow:hidden}
+.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.preview img.contain{object-fit:contain;padding:18px;background:#fff}
+.preview img.on{opacity:1;transform:none}
+.preview .wip{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;opacity:0;transition:opacity .45s var(--ease);background:var(--forest);color:var(--on-forest)}
+.preview .wip.on{opacity:1}
+.preview .wip b{font-family:Fraunces,serif;font-weight:330;font-style:italic;font-variation-settings:"opsz" 72,"SOFT" 60;font-size:30px;line-height:1.1;letter-spacing:-.015em}
+.preview .wip .sc{color:var(--on-forest-2)}
+ol.index{list-style:none;border-bottom:1px solid var(--rule)}
+ol.index li a{display:grid;grid-template-columns:92px 1fr 190px 20px;gap:20px;align-items:baseline;padding:24px 0 26px;border-top:1px solid var(--rule);transition:padding .35s var(--ease)}
+ol.index .when{font-feature-settings:"onum","tnum";color:var(--ink-3);font-size:17px}
+ol.index h3{font-family:Fraunces,serif;font-weight:380;font-variation-settings:"opsz" 72,"SOFT" 20,"WONK" 0;font-size:34px;line-height:1.08;letter-spacing:-.02em}
+ol.index p{margin-top:8px;font-size:17px;line-height:1.5;color:var(--ink-2);max-width:56ch}
+ol.index .venue{text-align:right}
+ol.index .arr{color:var(--ink-3);transition:transform .35s var(--ease),color .2s}
+ol.index li a:hover .arr,ol.index li a:focus-visible .arr{transform:translateX(4px);color:var(--ink)}
+ol.index li a:hover h3{color:var(--forest-2)}
+ol.index li a:hover .venue{color:var(--ink)}
+.more{display:flex;justify-content:space-between;margin-top:18px;font-size:17px}
+
+/* off the clock: shared-hairline sheet, no cards */
+.sheet{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule-strong);border-left:1px solid var(--rule)}
+.cell{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:20px 22px 24px;display:flex;flex-direction:column;min-height:330px;position:relative}
+.cell .head{display:flex;justify-content:space-between;margin-bottom:22px}
+.span2{grid-column:span 2}
+.quote blockquote{font-family:Fraunces,serif;font-weight:340;font-style:italic;font-variation-settings:"opsz" 72,"SOFT" 70,"WONK" 1;font-size:46px;line-height:1.1;letter-spacing:-.02em;max-width:18ch;text-wrap:balance}
+.quote cite{display:block;margin-top:18px;font-style:normal}
+.quote .foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between}
+.quote button{font:inherit;font-size:17px;color:var(--ink);background:none;border:0;cursor:pointer;padding:0}
+.ritual{width:120px;height:130px;background:url(assets/ritual-wait.webp) 0 0/720px 130px no-repeat;animation:ritual 1.1s steps(6) infinite;margin:-12px -6px -14px 0}
+@keyframes ritual{to{background-position:-720px 0}}
+.print{display:flex;gap:18px;align-items:flex-end;flex:1}
+.print img{width:46%;box-shadow:0 1px 0 rgba(0,0,0,.06),0 14px 28px -14px rgba(30,25,15,.45);transition:transform .45s var(--ease)}
+.cell:hover .print img{transform:translateY(-3px)}
+.print .t{font-family:Fraunces,serif;font-weight:400;font-variation-settings:"opsz" 36;font-size:22px;line-height:1.15;letter-spacing:-.01em}
+.print .by{margin-top:4px;font-size:16px;color:var(--ink-2)}
+.print .note{margin-top:12px;font-size:16px;line-height:1.45;color:var(--ink-2);font-style:italic}
+.kitchen{padding:0}
+.kitchen .head{position:absolute;left:22px;right:22px;top:20px;z-index:1}
+.kitchen .head .sc{color:#F4EEE4}
+.kitchen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.kitchen::after{content:"";position:absolute;inset:0 0 60% 0;background:linear-gradient(rgba(20,16,12,.45),transparent)}
+
+/* colophon */
+footer.colophon{margin-top:140px;background:var(--forest);color:var(--on-forest);padding:96px 0 40px}
+footer .grid{row-gap:0}
+footer h2{grid-column:1/span 8;text-wrap:balance;font-family:Fraunces,serif;font-weight:320;font-variation-settings:"opsz" 144,"SOFT" 50,"WONK" 1;font-size:72px;line-height:.98;letter-spacing:-.035em}
+footer .mail{grid-column:1/span 8;justify-self:start;margin-top:28px;font-size:26px}
+footer .me{grid-column:9/span 4;grid-row:1/span 3;align-self:start;display:flex;gap:20px;align-items:flex-start}
+footer .me img{width:150px;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;filter:saturate(.9)}
+footer .me p{font-size:17px;line-height:1.5;color:var(--on-forest-2);max-width:24ch}
+footer .cols{grid-column:1/span 5;grid-row:3;margin-top:72px;align-self:start}
+footer .cols{display:grid;grid-template-columns:repeat(2,minmax(0,200px));gap:24px}
+footer .cols .sc{color:var(--on-forest-2);margin-bottom:10px}
+footer .cols li{list-style:none;font-size:17px;line-height:1.85}
+footer .base{grid-column:1/-1;margin-top:96px;padding-top:18px;border-top:1px solid rgba(236,229,216,.18);display:flex;align-items:center;gap:16px;font-size:16px;color:var(--on-forest-2)}
+footer .base img{width:40px;height:44px;object-fit:contain}
+footer .base .r{margin-left:auto}
+
+/* entrance: one authored moment, the masthead settles */
+@media (prefers-reduced-motion:no-preference){
+  .in{opacity:0;transform:translateY(14px);animation:in .9s var(--ease) forwards}
+  .in.d1{animation-delay:.08s}.in.d2{animation-delay:.18s}.in.d3{animation-delay:.3s}
+  @keyframes in{to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.ritual,.rec i{animation:none}}
+
+/* narrow */
+@media (max-width:900px){
+  :root{--pad:20px}
+  nav.primary,.search span{display:none}
+  .search{margin-left:auto}
+  .dateline .r{display:none}
+  h1.name{font-size:24vw;line-height:.8;white-space:normal}
+  h1.name span{display:block}
+  .hero .lede,.hero figure,.rail,.main{grid-column:1/-1}
+  .hero figure{order:-1;margin-bottom:28px}
+  .hero{margin-top:28px}
+  .lede p.big{font-size:21px}
+  .plate figcaption{grid-template-columns:1fr auto}
+  .plate figcaption .sc:first-child{display:none}
+  section.block{padding-top:80px}
+  .rail .sticky{position:static}
+  .preview{display:none}
+  .kicker{margin-top:28px;margin-bottom:8px}
+  ol.index li a{display:block;position:relative;padding:20px 28px 22px 0}
+  ol.index .when{display:block;font-size:15px;margin-bottom:4px}
+  ol.index .venue{display:block;text-align:left;margin-top:10px}
+  ol.index h3{font-size:28px}
+  ol.index .arr{position:absolute;right:0;top:44px}
+  .sheet{grid-template-columns:1fr}
+  .span2{grid-column:auto}
+  .quote blockquote{font-size:32px}
+  .kitchen{min-height:260px}
+  footer h2{font-size:46px;grid-column:1/-1}
+  footer .mail{grid-column:1/-1;font-size:20px}
+  footer .cols{grid-column:1/-1;grid-row:auto;margin-top:48px}
+  footer .me{grid-column:1/-1;grid-row:auto;margin-top:40px}
+  footer .base{flex-wrap:wrap}
+  footer .base .r{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#"><img src="assets/sloth.png" alt="">Ishayu Shikhare</a>
+    <nav class="primary" aria-label="Primary">
+      <a href="#" aria-current="page" class="draw">About</a>
+      <a href="#work" class="draw">Projects</a>
+      <a href="#" class="draw">Publications</a>
+      <a href="#" class="draw">Writing</a>
+      <a href="#clock" class="draw">Library</a>
+    </nav>
+    <a class="search" href="#"><span>Search</span><kbd>⌘K</kbd></a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="dateline in">
+      <span class="sc">Robot learning · Electrical &amp; Computer Engineering · Carnegie Mellon</span>
+      <span class="sc r">Pittsburgh — December 2026</span>
+    </div>
+    <h1 class="name in d1"><span>Ishayu</span> <span>Shikhare</span></h1>
+
+    <div class="grid hero">
+      <div class="lede in d2">
+        <p class="big">I study how robots can operate reliably in environments with complex dynamics, and I think <em>adaptation</em> is a promising way in.</p>
+        <dl class="facts">
+          <div><dt class="sc">Now</dt><dd>Sim-to-real adaptation for world models at the <a class="ul" href="https://lecar-lab.github.io/">LeCAR Lab</a>, advised by Prof. Guanya Shi.</dd></div>
+          <div><dt class="sc">Latest</dt><dd><a class="ul" href="#work">FADA</a>, few-shot domain adaptation for humanoid control. CoRL 2026.</dd></div>
+          <div><dt class="sc">Also</dt><dd>Lead of the reinforcement learning team at Carnegie Mellon Racing.</dd></div>
+        </dl>
+        <div class="links">
+          <a class="ul" href="mailto:ishikhar@andrew.cmu.edu">Email</a>
+          <a class="ul" href="https://scholar.google.com/citations?user=gWnKO6kAAAAJ">Scholar</a>
+          <a class="ul" href="https://github.com/Zedonkay">GitHub</a>
+          <a class="ul" href="https://www.linkedin.com/in/ishikhar">LinkedIn</a>
+          <a class="ul" href="#">CV</a>
+        </div>
+      </div>
+
+      <figure class="plate in d3">
+        <div class="frame">
+          <video src="assets/t1-walk.mp4" poster="assets/t1-walk.jpg" autoplay muted loop playsinline></video>
+        </div>
+        <figcaption>
+          <span class="sc">Fig. 1</span>
+          <span>A Booster T1 collecting target-domain rollouts for FADA. About two minutes of this is all the adaptation needs.</span>
+          <span class="sc rec"><i></i>1×</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <section class="block grid" id="work">
+      <div class="rail">
+        <div class="sticky">
+          <h2>Selected work</h2>
+          <p>Research first, then the things I build on the side.</p>
+          <div class="preview" aria-hidden="true">
+            <div class="wip on" data-k="wm"><span class="sc">LeCAR Lab · in progress</span><b>Notes on adapting world models will live here.</b></div>
+            <img data-k="fada" class="contain" src="assets/teaser-fig.jpg" alt="">
+            <img data-k="cmr" class="contain" src="assets/cmr.png" alt="">
+            <img data-k="dnlc" class="contain" src="assets/eigenbot-system.jpg" alt="">
+            <img data-k="siemens" src="assets/siemens.jpg" alt="">
+            <img data-k="air" src="assets/airlab.jpg" alt="">
+            <img data-k="dsl" class="contain" src="assets/robodsl.png" alt="">
+          </div>
+        </div>
+      </div>
+      <div class="main">
+        <div class="kicker"><span class="sc">Index</span><span class="sc">7 entries</span></div>
+        <ol class="index">
+          <li><a href="#" data-k="wm"><span class="when">Now</span><div><h3>Adapting world models</h3><p>Sim-to-real adaptation for learned dynamics models, so a model trained in simulation can be corrected cheaply on the real robot.</p></div><span class="sc venue">LeCAR Lab</span><span class="arr">→</span></a></li>
+          <li><a href="#" data-k="fada"><span class="when">2026</span><div><h3>FADA</h3><p>Few-shot domain adaptation for humanoids. Freeze the planner, finetune only the inverse-dynamics model on about two minutes of real rollouts.</p></div><span class="sc venue">CoRL 2026</span><span class="arr">→</span></a></li>
+          <li><a href="#" data-k="cmr"><span class="when">Now</span><div><h3>Autonomous racing</h3><p>Model-free RL and Real2Sim2Real dynamics modeling for a driverless Formula SAE car.</p></div><span class="sc venue">Carnegie Mellon Racing</span><span class="arr">→</span></a></li>
+          <li><a href="#" data-k="dnlc"><span class="when">2025</span><div><h3>D-NLC</h3><p>A bio-inspired distributed neural locomotion controller, with robust gaits that emerge on a modular hexapod.</p></div><span class="sc venue">ICRA 2025</span><span class="arr">→</span></a></li>
+          <li><a href="#" data-k="siemens"><span class="when">2025</span><div><h3>Minimal-downtime inspection</h3><p>Bridging CAD and computer vision for industrial edge deployment.</p></div><span class="sc venue">Siemens</span><span class="arr">→</span></a></li>
+          <li><a href="#" data-k="air"><span class="when">2024</span><div><h3>Firefighting drones</h3><p>Uncertainty- and semantics-aware navigation for quadrotors in wildfire. A year that taught me I didn’t know how to do research yet.</p></div><span class="sc venue">The AirLab</span><span class="arr">→</span></a></li>
+          <li><a href="#" data-k="dsl"><span class="when">Aside</span><div><h3>RoboDSL</h3><p>A domain-specific language for GPU-accelerated robotics with ROS 2 and CUDA.</p></div><span class="sc venue">Side project</span><span class="arr">→</span></a></li>
+        </ol>
+        <div class="more"><a class="ul" href="#">All projects</a><a class="ul" href="#">Publications &amp; BibTeX</a></div>
+      </div>
+    </section>
+
+    <section class="block grid" id="clock">
+      <div class="rail">
+        <div class="sticky">
+          <h2>Off the clock</h2>
+          <p>Cooking, records, films, tea, mountain biking, and some whittling. The library has the long version.</p>
+        </div>
+      </div>
+      <div class="main">
+        <div class="sheet">
+          <div class="cell span2 quote">
+            <div class="head"><span class="sc">Quote of the day</span><span class="sc" id="qd">14 December</span></div>
+            <blockquote id="qt">People who love to eat are always the best people.</blockquote>
+            <cite class="sc" id="qa">Julia Child</cite>
+            <div class="foot">
+              <button class="draw" id="qb" type="button">Another one →</button>
+              <div class="ritual" role="img" aria-label="Ritual, the fox, waiting"></div>
+            </div>
+          </div>
+          <a class="cell" href="#">
+            <div class="head"><span class="sc">Reading</span><span class="sc">Book</span></div>
+            <div class="print">
+              <img src="assets/silmarillion.jpg" alt="Cover of The Silmarillion">
+              <div><div class="t">The Silmarillion</div><div class="by">J.R.R. Tolkien</div><p class="note">“I’ve always loved myth.”</p></div>
+            </div>
+          </a>
+          <a class="cell" href="#">
+            <div class="head"><span class="sc">Watching</span><span class="sc">Show</span></div>
+            <div class="print">
+              <img src="assets/the-bear.jpg" alt="Poster for The Bear">
+              <div><div class="t">The Bear</div><div class="by">Christopher Storer</div><p class="note">“I like the culinary aspects too.”</p></div>
+            </div>
+          </a>
+          <div class="cell span2 kitchen">
+            <div class="head"><span class="sc">From the kitchen</span><span class="sc">Recently</span></div>
+            <img src="assets/kitchen.jpg" alt="A plate of seared steak, mushrooms and purée">
+          </div>
+        </div>
+        <div class="more"><a class="ul" href="#">The library: books, films, shows, articles</a><a class="ul" href="#">Every quote</a></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="colophon">
+  <div class="wrap grid">
+    <h2>Email is the best way to reach me.</h2>
+    <a class="mail ul" href="mailto:ishikhar@andrew.cmu.edu">ishikhar@andrew.cmu.edu</a>
+    <div class="me"><img src="assets/portrait.jpg" alt="Ishayu, smiling"><p>Usually in the lab, the kitchen, or somewhere with a record on.</p></div>
+    <div class="cols">
+      <div><div class="sc">Elsewhere</div><ul><li><a class="draw" href="#">GitHub</a></li><li><a class="draw" href="#">Google Scholar</a></li><li><a class="draw" href="#">LinkedIn</a></li><li><a class="draw" href="#">CV</a></li></ul></div>
+      <div><div class="sc">Pages</div><ul><li><a class="draw" href="#">Projects</a></li><li><a class="draw" href="#">Publications</a></li><li><a class="draw" href="#">Writing</a></li><li><a class="draw" href="#">Library</a></li></ul></div>
+    </div>
+    <div class="base">
+      <img src="assets/ritual-idle.png" alt="">
+      <span>Ritual keeps the quote of the day. The sloth keeps the tab.</span>
+      <span class="r">Set in Fraunces &amp; Newsreader · © 2026 Ishayu Shikhare</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // index: hovering a row swaps the sticky preview
+  const pv = document.querySelectorAll('.preview [data-k]');
+  document.querySelectorAll('ol.index a').forEach(a => {
+    const show = () => pv.forEach(p => p.classList.toggle('on', p.dataset.k === a.dataset.k));
+    a.addEventListener('mouseenter', show); a.addEventListener('focus', show);
+  });
+  // quote of the day: real quotes from _data/quotes.yml
+  const Q = [
+    ["People who love to eat are always the best people.","Julia Child"],
+    ["If more of us valued food and cheer and song above hoarded gold, it would be a merrier world.","Thorin Oakenshield"],
+    ["So many books, so little time.","Frank Zappa"],
+    ["Without music, life would be a mistake.","Friedrich Nietzsche"],
+    ["Louis, I think this is the beginning of a beautiful friendship.","Rick Blaine"],
+    ["Today, I consider myself the luckiest man on the face of the Earth.","Lou Gehrig"]
+  ];
+  let qi = 0;
+  document.getElementById('qb').addEventListener('click', () => {
+    qi = (qi + 1) % Q.length;
+    document.getElementById('qt').textContent = Q[qi][0];
+    document.getElementById('qa').textContent = Q[qi][1];
+  });
+</script>
+</body>
+</html>

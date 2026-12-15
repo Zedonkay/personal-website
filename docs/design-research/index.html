@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website, round 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..500,0..100&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#F2ECE2;color:#1B211D;font:19px/1.5 Newsreader,Georgia,serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;margin:0 auto;padding:72px 48px}
+h1{font-family:Fraunces,serif;font-weight:330;font-variation-settings:"opsz" 144,"SOFT" 40;font-size:72px;line-height:.95;letter-spacing:-.04em}
+p.lead{margin-top:18px;max-width:60ch;color:#555B54}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px}
+a.tile{display:block;color:inherit;text-decoration:none}
+a.tile img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;outline:1px solid rgba(27,33,29,.16);transition:transform .5s cubic-bezier(.23,1,.32,1)}
+a.tile:hover img{transform:translateY(-3px)}
+a.tile h2{margin-top:14px;font-family:Fraunces,serif;font-weight:400;font-variation-settings:"opsz" 48;font-size:30px;letter-spacing:-.015em}
+a.tile p{color:#555B54;font-size:17px;margin-top:4px}
+.small{margin-top:40px;font-size:16px;color:#555B54}
+.small a{color:inherit}
+@media(max-width:760px){.two{grid-template-columns:1fr}.wrap{padding:40px 20px}h1{font-size:48px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Website, round two</h1>
+  <p class="lead">Two things to look at. Start with the references and mark what you like and dislike, then look at the mock. The mock is one direction, built with your real content.</p>
+  <div class="two">
+    <a class="tile" href="references.html"><img src="thumbs/ciechanowski.jpg" alt=""><h2>1. Thirty references</h2><p>Award-level and well-loved sites, grouped by idea. Mark ✓ / ✕ and copy your marks back.</p></a>
+    <a class="tile" href="mock.html"><img src="mock-desktop.png" alt=""><h2>2. The mock: “Imprint”</h2><p>Home and about page. A working robotics researcher’s site set like a small press: nameplate, live lab footage as Fig. 1, an index of work, and the off-the-clock life as one sheet.</p></a>
+  </div>
+  <p class="small">Static screenshots: <a href="mock-desktop.png">desktop first screen</a> · <a href="mock-desktop-full.png">desktop full page</a> · <a href="mock-mobile.png">mobile first screen</a> · <a href="mock-mobile-full.png">mobile full page</a></p>
+</div>
+</body>
+</html>

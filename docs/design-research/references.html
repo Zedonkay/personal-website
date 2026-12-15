@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References, round 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4F1EB;--ink:#1B1E1B;--ink-2:#5A5E58;--rule:rgba(27,30,27,.15);--yes:#2F5A3F;--no:#A1452E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:18px/1.5 Newsreader,Georgia,serif;-webkit-font-smoothing:antialiased;font-feature-settings:"onum"}
+a{color:inherit}
+.wrap{max-width:1440px;margin:0 auto;padding:0 48px}
+.sc{font-variant-caps:all-small-caps;letter-spacing:.075em;font-size:16px;color:var(--ink-2);font-feature-settings:"lnum","tnum"}
+header{padding:56px 0 40px;display:grid;grid-template-columns:1fr 1fr;gap:48px;border-bottom:1px solid var(--rule)}
+h1{font-family:Fraunces,serif;font-weight:330;font-variation-settings:"opsz" 144,"SOFT" 40;font-size:88px;line-height:.9;letter-spacing:-.04em}
+header p{font-size:19px;max-width:56ch}
+header p+p{margin-top:12px}
+.how{color:var(--ink-2)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;gap:22px;height:52px;font-size:16px}
+.bar nav{display:flex;gap:18px;overflow:auto;white-space:nowrap}
+.bar nav a{text-decoration:none;color:var(--ink-2)}
+.bar nav a:hover{color:var(--ink)}
+.bar .tally{margin-left:auto;display:flex;gap:14px;align-items:center;white-space:nowrap}
+.bar button{font:inherit;font-size:15px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:999px;padding:4px 14px;cursor:pointer}
+.bar button.ghost{background:none;color:var(--ink);border-color:var(--rule)}
+section{padding:64px 0 8px}
+.sh{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:end;margin-bottom:28px}
+h2{font-family:Fraunces,serif;font-weight:360;font-variation-settings:"opsz" 96,"SOFT" 30;font-size:44px;line-height:1;letter-spacing:-.025em}
+.sh p{color:var(--ink-2);max-width:60ch}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 28px}
+.card{display:flex;flex-direction:column}
+.shot{display:block;aspect-ratio:16/10;overflow:hidden;background:#ddd;outline:1px solid var(--rule);outline-offset:-1px}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s cubic-bezier(.23,1,.32,1)}
+.shot:hover img{transform:scale(1.025)}
+.meta{display:grid;grid-template-columns:34px 1fr auto;gap:4px 10px;padding-top:12px;align-items:baseline}
+.n{font-feature-settings:"tnum","lnum";color:var(--ink-2);font-size:15px}
+.name{font-family:Fraunces,serif;font-weight:420;font-variation-settings:"opsz" 36;font-size:22px;letter-spacing:-.01em;text-decoration:none}
+.name:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.url{grid-column:2;font-size:15px;color:var(--ink-2)}
+.why{grid-column:2/-1;font-size:17px;line-height:1.45;margin-top:6px}
+.vote{grid-column:3;grid-row:1/span 2;display:flex;gap:6px}
+.vote button{font:inherit;font-size:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--rule);background:none;cursor:pointer;color:var(--ink-2);transition:all .15s}
+.vote button:hover{border-color:var(--ink);color:var(--ink)}
+.vote button:active{transform:scale(.94)}
+.card[data-v="y"] .vote .y{background:var(--yes);border-color:var(--yes);color:#fff}
+.card[data-v="n"] .vote .n2{background:var(--no);border-color:var(--no);color:#fff}
+.card[data-v="n"] .shot{opacity:.45}
+.his{margin-top:64px;padding:40px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 2fr;gap:48px}
+.his img{width:100%;outline:1px solid var(--rule)}
+footer{padding:64px 0 80px;color:var(--ink-2);font-size:16px}
+textarea{width:100%;height:160px;margin-top:12px;font:15px/1.5 ui-monospace,monospace;padding:12px;border:1px solid var(--rule);background:#fff;display:none}
+@media (max-width:1000px){.cards{grid-template-columns:1fr 1fr}header,.sh,.his{grid-template-columns:1fr}h1{font-size:60px}}
+@media (max-width:640px){.wrap{padding:0 20px}.cards{grid-template-columns:1fr}.bar nav{display:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Thirty sites worth reacting to</h1>
+  <div>
+    <p>Round two. Last time the references were small academic sites, and the bar was too low. These are sites designers point at: personal sites of design engineers, studios, publishers, a game, a few hardware companies, and research that you can play with. They are deliberately all over the place stylistically, so your reactions tell us something.</p>
+    <p class="how"><b>How to mark them:</b> ✓ or ✕ on each card (it saves in this browser). Skip anything you feel nothing about. Then press “Copy my marks” and paste the text back. A word on <i>why</i> is gold: “this but warmer”, “love the type, hate the motion”.</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <nav>
+      <a href="#play">Home page as the thing</a>
+      <a href="#research">Research you can touch</a>
+      <a href="#type">Typographic restraint</a>
+      <a href="#print">Warm, editorial, print</a>
+      <a href="#worlds">Character &amp; worlds</a>
+      <a href="#bold">Type &amp; studios</a>
+    </nav>
+    <div class="tally"><span class="sc" id="tally">0 liked · 0 not</span><button id="copy" type="button">Copy my marks</button><button class="ghost" id="clear" type="button">Reset</button></div>
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+
+<div class="wrap"><textarea id="out" readonly></textarea></div>
+
+<footer class="wrap">Screenshots taken headless at 1440×900 on 14 December 2026; WebGL sites render more fully in a real browser, so open the live links. Some sites showed a cookie banner; ignore it.</footer>
+
+<script>
+const G = [
+ {id:"play", t:"The home page is the thing", d:"Sites where the front page is not a description of the work but an object you use. This is the grown-up version of the Xiaoyu tiles idea.", items:[
+  ["messenger","Messenger","https://messenger.abeto.co","A whole tiny planet you walk around in the browser. The site is a place, not a page."],
+  ["henry","Henry Heffernan","https://henryheffernan.com","The portfolio is a 3D desk: you sit down and use his old computer, and the OS is the CV."],
+  ["inkswitch","Ink & Switch","https://www.inkandswitch.com","The anniversary home page is a field of interactive glyphs drawn from their research. Playing with it is the proof of what they do."],
+  ["teenage","Teenage Engineering","https://teenage.engineering","A hairline grid of identical square tiles, each one a product or a door. Tiles-as-content at industrial-design level."],
+  ["spencer","Spencer Chang","https://spencerchang.me","An “internet home” that visitors can light, rearrange and leave notes in. Dense, but every pixel is authored."],
+  ["tholman","Tim Holman","https://tholman.com","Hundreds of experiments set as a rotating typographic field, so the sheer quantity becomes the texture."]]},
+ {id:"research", t:"Research you can touch", d:"Closest to your actual job: technical work presented so a visitor understands it in seconds.", items:[
+  ["ciechanowski","Bartosz Ciechanowski","https://ciechanow.ski","Every figure is a live, draggable simulation set inside calm prose. The gold standard for explaining physics on the web."],
+  ["distill","Distill: Why Momentum Really Works","https://distill.pub/2017/momentum/","The lead figure is a toy optimizer you tune with sliders before you read a word."],
+  ["pudding","The Pudding","https://pudding.cool","Each essay gets its own art direction; the index is numbered covers, like issues of a magazine."],
+  ["joshcomeau","Josh W. Comeau","https://www.joshwcomeau.com","A 3D mascot, sound and spring physics, while the articles stay rigorous. Proof that a character (Ritual) and credibility can coexist."],
+  ["pi","Physical Intelligence","https://www.pi.website","A robotics lab whose site is a monospaced research log. Confident plainness, with nothing to prove."],
+  ["onex","1X","https://www.1x.tech","The robot shot like a fashion product: soft knit, studio light, a single line of type."]]},
+ {id:"type", t:"Typographic restraint", d:"No pictures needed: hierarchy, rhythm and tiny interaction details do all the work.", items:[
+  ["rauno","Rauno Freiberg","https://rauno.me","One sentence and a playful shape that follows the cursor. The craft is all in the micro-motion."],
+  ["paco","Paco Coursey","https://paco.me","Tiny type, exact rhythm, three columns of links. Nothing extra, and every value is tuned."],
+  ["chimero","Frank Chimero","https://frankchimero.com","A centered bio, then one huge flat colour plate holding the work. Pure editorial pacing."],
+  ["gwern","Gwern","https://gwern.net","Sidenotes, small caps, popups on every link: a book typesetter’s idea of a website."],
+  ["matuschak","Andy Matuschak","https://andymatuschak.org","Columns slide in like stacked panes, so the layout itself models how he thinks."]]},
+ {id:"print", t:"Warm, editorial, print", d:"Closest to your cream-and-serif world, done with publishing-house confidence instead of decoration.", items:[
+  ["stripepress","Stripe Press","https://press.stripe.com","Books rendered as objects over landscape paintings. A publisher’s dignity on the web, and a model for your library page."],
+  ["wip","Works in Progress","https://worksinprogress.co","Commissioned engravings on saturated colour fields, newspaper rules and typewriter metadata."],
+  ["order","Order","https://order.design","Patterned packaging (tea, as it happens) shot flat in a tight grid. The work is the decoration."],
+  ["robinsloan","Robin Sloan","https://www.robinsloan.com","A blackletter name, one bright frame colour and a writer’s voice everywhere. Personality from type, not illustration."],
+  ["laurel","Laurel Schwulst","https://laurelschwulst.com","A lowercase list beside a gallery of objects. The website as a house that keeps shifting."],
+  ["maggie","Maggie Appleton","https://maggieappleton.com","A digital garden of illustrated essays, with notes labelled by how grown they are."]]},
+ {id:"worlds", t:"Character, illustration, worlds", d:"How serious makers use characters and invented worlds without it reading as a joke.", items:[
+  ["jullien","Jean Jullien Studio","https://www.jeanjullien.com","Full-bleed photos of his physical installations, so the illustration lives in real space."],
+  ["monument","Monument Valley","https://www.monumentvalleygame.com","Impossible-architecture key art at full bleed: one image sets the whole world."],
+  ["playdate","Playdate","https://play.date","One yellow object, huge, on grey. A product with the personality of a character."]]},
+ {id:"bold", t:"Type foundries & studios", d:"The loud end of the spectrum, for calibration.", items:[
+  ["klim","Klim Type Foundry","https://klim.co.nz","A single inflated 3D letter on a flat orange field. One object carries the whole brand."],
+  ["grilli","Grilli Type","https://www.grillitype.com","Type being cut by real scissors: photographic collage on white."],
+  ["lusion","Lusion","https://lusion.co","An award-winning WebGL studio whose landing page is a physics toy."],
+  ["snellenberg","Dennis Snellenberg","https://dennissnellenberg.com","The archetypal award-site personal portfolio: a giant scrolling name, a portrait, magnetic buttons. Here as a calibration point."]]}
+];
+const main = document.getElementById('main');
+let n = 0;
+for (const g of G) {
+  const s = document.createElement('section'); s.id = g.id;
+  s.innerHTML = `<div class="sh"><h2>${g.t}</h2><p>${g.d}</p></div><div class="cards"></div>`;
+  const c = s.querySelector('.cards');
+  for (const [k,name,url,why] of g.items) {
+    n++;
+    const host = url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'');
+    const el = document.createElement('article'); el.className='card'; el.dataset.k=k; el.dataset.name=name;
+    el.innerHTML = `<a class="shot" href="${url}" target="_blank" rel="noopener"><img loading="lazy" src="thumbs/${k}.jpg" alt="${name} home page"></a>
+      <div class="meta"><span class="n">${String(n).padStart(2,'0')}</span><a class="name" href="${url}" target="_blank" rel="noopener">${name}</a>
+      <div class="vote"><button class="y" type="button" aria-label="Like ${name}">✓</button><button class="n2" type="button" aria-label="Dislike ${name}">✕</button></div>
+      <span class="url">${host}</span><p class="why">${why}</p></div>`;
+    c.appendChild(el);
+  }
+  main.appendChild(s);
+}
+const his = document.createElement('section'); his.className='his'; his.id='hj';
+his.innerHTML = `<div><span class="sc">The one you named</span><h2 style="margin-top:8px">HJ Robotics</h2><p style="margin-top:14px;color:var(--ink-2)">What makes it work: real lab footage bleeding into cream paper at the top, a serif name over a plain sans, small monospaced labels in a left rail, and a grid of autonomous robot clips captioned with the physical difficulty (“swinging, reflective hooks”). It shows the robots doing the work. The mock borrows that honesty, not the look.</p><p style="margin-top:12px"><a href="https://hjrobotics.net" target="_blank" rel="noopener">hjrobotics.net</a></p>
+<div class="card" data-k="hjrobotics" data-name="HJ Robotics" style="margin-top:16px"><div class="meta" style="padding:0"><span></span><span class="sc">Still decent?</span><div class="vote"><button class="y" type="button" aria-label="Like HJ Robotics">✓</button><button class="n2" type="button" aria-label="Dislike HJ Robotics">✕</button></div></div></div></div>
+<img src="thumbs/hjrobotics.jpg" alt="HJ Robotics home page">`;
+main.appendChild(his);
+
+const KEY='round2-votes';
+const votes = JSON.parse(localStorage.getItem(KEY)||'{}');
+const cards = [...document.querySelectorAll('.card')];
+const paint = () => {
+  cards.forEach(c => { if (votes[c.dataset.k]) c.dataset.v = votes[c.dataset.k]; else delete c.dataset.v; });
+  const y = Object.values(votes).filter(v=>v==='y').length, no = Object.values(votes).filter(v=>v==='n').length;
+  document.getElementById('tally').textContent = `${y} liked · ${no} not`;
+  localStorage.setItem(KEY, JSON.stringify(votes));
+};
+cards.forEach(c => {
+  c.querySelector('.y').onclick = () => { votes[c.dataset.k] = votes[c.dataset.k]==='y' ? undefined : 'y'; paint(); };
+  c.querySelector('.n2').onclick = () => { votes[c.dataset.k] = votes[c.dataset.k]==='n' ? undefined : 'n'; paint(); };
+});
+paint();
+document.getElementById('copy').onclick = async () => {
+  const name = k => cards.find(c=>c.dataset.k===k).dataset.name;
+  const like = Object.keys(votes).filter(k=>votes[k]==='y').map(name), dis = Object.keys(votes).filter(k=>votes[k]==='n').map(name);
+  const txt = `LIKED: ${like.join(', ') || '-'}\nNOT: ${dis.join(', ') || '-'}\nNOTES: `;
+  const out = document.getElementById('out'); out.value = txt; out.style.display='block';
+  try { await navigator.clipboard.writeText(txt); document.getElementById('copy').textContent='Copied'; } catch(e) { out.select(); }
+  out.scrollIntoView({behavior:'smooth',block:'center'});
+};
+document.getElementById('clear').onclick = () => { for (const k in votes) delete votes[k]; paint(); };
+</script>
+</body>
+</html>
