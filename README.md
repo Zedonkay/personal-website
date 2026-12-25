@@ -48,6 +48,13 @@ docker compose -f docker/compose.yml up
 
 Then open [http://localhost:8080](http://localhost:8080). Slimmer image: `docker compose -f docker/compose.slim.yml up`.
 
+Screenshot the built site (10 pages × mobile/tablet/desktop in ~8s; prints overflow and console errors):
+
+```bash
+npm --prefix config install && npx --prefix config playwright install chromium   # once
+node scripts/shots.mjs _site /tmp/shots --widths mobile,desktop --pages home,blog
+```
+
 Jekyll is always run from the repository root:
 
 ```bash
