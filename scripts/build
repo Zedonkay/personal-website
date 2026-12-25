@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Usage: scripts/build [DEST] [extra jekyll args...]
+#        scripts/build --serve [PORT]
+#
+# Builds the site into DEST (default _site) using the cached toolchain from scripts/dev-env.
+# --serve builds once and serves the result on 127.0.0.1:PORT (default 4000) in the background,
+# then returns as soon as the server answers.
+#
+# Reuse DEST between builds: jekyll-imagemagick only skips its ~150 WebP conversions when the
+# outputs already exist in DEST, so a fresh directory costs ~15s extra per build.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source scripts/dev-env
+
+if [ "${1:-}" = "--serve" ]; then
+    port="${2:-4000}"
+    dest="${PW_DEST:-${PW_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/personal-website}/site-$port}"
+    JEKYLL_ENV="${JEKYLL_ENV:-development}" bundle exec jekyll build --config src/_config.yml -d "$dest"
+    nohup python3 -m http.server "$port" --bind 127.0.0.1 --directory "$dest" </dev/null >/dev/null 2>&1 &
+    for _ in $(seq 50); do
+        curl -fs -o /dev/null "http://127.0.0.1:$port/" && { echo "serving $dest at http://127.0.0.1:$port/"; exit 0; }
+        sleep 0.1
+    done
+    echo "server on port $port did not answer" >&2
+    exit 1
+fi
+
+dest="${1:-_site}"
+shift || true
+JEKYLL_ENV="${JEKYLL_ENV:-development}" bundle exec jekyll build --config src/_config.yml -d "$dest" "$@"
