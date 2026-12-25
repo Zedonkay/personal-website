@@ -31,9 +31,25 @@ jobs:
               "giscus.repo": "${{ github.repository }}",
               "baseurl": ""
             }
+      - name: Cache key for responsive images 🔑
+        id: webp-key
+        run: echo "key=webp-$(sed -n '/^imagemagick:/,/^[^ #]/p' src/_config.yml | sha256sum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+      - name: Restore responsive images 🖼️
+        id: webp
+        uses: actions/cache@v4
+        with:
+          path: _site/assets/img
+          key: ${{ steps.webp-key.outputs.key }}-${{ hashFiles('src/assets/img/**') }}
+      - name: Mark restored images fresh 🖼️
+        # jekyll-imagemagick regenerates a WebP unless it is newer than its source; checkout gives
+        # every source a new mtime, so the restored outputs need one too. Exact key hits only.
+        if: steps.webp.outputs.cache-hit == 'true'
+        run: find _site/assets/img -name '*.webp' -exec touch {} +
       - name: Install and Build 🔧
         run: |
-          sudo apt-get update && sudo apt-get install -y imagemagick
+          if [ "${{ steps.webp.outputs.cache-hit }}" != "true" ] && ! command -v convert >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y imagemagick
+          fi
           pip3 install --upgrade jupyter
           export JEKYLL_ENV=production
           bundle exec jekyll build --config src/_config.yml
