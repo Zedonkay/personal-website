@@ -40,6 +40,15 @@ Theme documentation (al-folio):
 - [Customize](docs/theme/CUSTOMIZE.md)
 - [FAQ](docs/theme/FAQ.md)
 
+## Waiting on CI
+
+After a push, wait for the commit's workflows (and the Pages deploy they trigger) instead of sleeping a fixed time; it exits non-zero as soon as anything fails:
+
+```bash
+scripts/wait-ci          # HEAD
+scripts/wait-ci <sha>
+```
+
 ## Local development
 
 ```bash

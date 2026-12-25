@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Wait for the GitHub Actions runs of a commit, then exit; use instead of `sleep N` after a push.
+
+Usage: scripts/wait-ci [SHA] [--interval 10] [--timeout 1200]
+
+Polls every few seconds and returns as soon as the runs for SHA (default: HEAD) finish,
+including the chained "pages build and deployment" run that a production deploy triggers.
+Exits 1 the moment any run fails, so a broken build surfaces in seconds rather than after
+the next sleep. Uses GH_TOKEN / GITHUB_TOKEN or `gh auth token` when available; otherwise
+falls back to the unauthenticated API (60 requests/hour, about one request per poll).
+"""
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.request
+from datetime import datetime
+
+PAGES = "pages build and deployment"
+DEPLOY = "Deploy site"
+QUIET = 20  # seconds with nothing running before declaring done (chained workflow_run jobs appear late)
+
+
+def sh(*cmd):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True, check=True).stdout.strip()
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return ""
+
+
+def ts(s):
+    return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("sha", nargs="?", default="HEAD")
+    ap.add_argument("--interval", type=float, default=10)
+    ap.add_argument("--timeout", type=float, default=1200)
+    a = ap.parse_args()
+
+    sha = sh("git", "rev-parse", a.sha) or a.sha
+    remote = sh("git", "remote", "get-url", "origin")
+    repo = remote.split("github.com")[-1].lstrip(":/").removesuffix(".git")
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or sh("gh", "auth", "token")
+    headers = {"Accept": "application/vnd.github+json"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    start, last = time.time(), None
+    while True:
+        req = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/runs?per_page=30", headers=headers)
+        runs = json.load(urllib.request.urlopen(req, timeout=30))["workflow_runs"]
+        mine = [r for r in runs if r["head_sha"] == sha]
+        deploy = next((r for r in mine if r["name"] == DEPLOY and r["event"] == "push"), None)
+        if deploy and deploy["conclusion"] == "success":
+            mine += [r for r in runs if r["name"] == PAGES and ts(r["created_at"]) >= ts(deploy["created_at"])][:1]
+
+        state = sorted(f"{r['name']}: {r['conclusion'] or r['status']}" for r in mine)
+        if state != last:
+            print(f"[{time.time() - start:5.0f}s] " + ("; ".join(state) or f"no runs yet for {sha[:7]}"), flush=True)
+            last = state
+
+        failed = [r for r in mine if r["conclusion"] in ("failure", "timed_out", "cancelled", "startup_failure")]
+        if failed:
+            for r in failed:
+                print(f"FAILED: {r['name']} {r['html_url']}")
+            return 1
+        pending_pages = deploy and deploy["conclusion"] == "success" and not any(r["name"] == PAGES for r in mine)
+        if mine and all(r["status"] == "completed" for r in mine) and not pending_pages:
+            if time.time() - max(ts(r["updated_at"]) for r in mine) >= QUIET:
+                print(f"all runs for {sha[:7]} finished in {time.time() - start:.0f}s")
+                return 0
+        if time.time() - start > a.timeout:
+            print("timed out waiting for CI")
+            return 2
+        time.sleep(a.interval)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
