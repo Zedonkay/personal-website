@@ -48,6 +48,14 @@ docker compose -f docker/compose.yml up
 
 Then open [http://localhost:8080](http://localhost:8080). Slimmer image: `docker compose -f docker/compose.slim.yml up`.
 
+Without Docker or a system Ruby 3.3, use the cached toolchain (first run installs Ruby and gems into `~/.cache/personal-website`, about 50s; later runs start instantly):
+
+```bash
+scripts/build                # build into _site
+scripts/build --serve 4000   # build, serve on 127.0.0.1:4000 in the background, return when it answers
+source scripts/dev-env       # just put ruby/bundle on PATH
+```
+
 Jekyll is always run from the repository root:
 
 ```bash

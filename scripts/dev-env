@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Usage: source scripts/dev-env
+#
+# Puts a Ruby 3.3 toolchain and this repo's gems on PATH without Docker or sudo.
+# The first run installs Ruby (via micromamba) and the bundle into a persistent cache
+# (~/.cache/personal-website by default; override with PW_CACHE). Later runs only
+# export variables, so they take well under a second.
+
+_pw_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+_pw_cache="${PW_CACHE:-${XDG_CACHE_HOME:-$HOME/.cache}/personal-website}"
+_pw_env="$_pw_cache/ruby"
+
+_pw_setup() {
+    if ! ruby -e 'exit(RUBY_VERSION >= "3.3" ? 0 : 1)' 2>/dev/null && [ ! -x "$_pw_env/bin/ruby" ]; then
+        mkdir -p "$_pw_cache"
+        if [ ! -x "$_pw_cache/bin/micromamba" ]; then
+            echo "dev-env: downloading micromamba" >&2
+            curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj -C "$_pw_cache" bin/micromamba || return 1
+        fi
+        echo "dev-env: installing Ruby 3.3 into $_pw_env (one time)" >&2
+        MAMBA_ROOT_PREFIX="$_pw_cache/mamba" "$_pw_cache/bin/micromamba" create -y -q -p "$_pw_env" -c conda-forge \
+            ruby=3.3 gcc_linux-64 gxx_linux-64 make pkg-config >&2 || return 1
+    fi
+    [ -x "$_pw_env/bin/ruby" ] && export PATH="$_pw_env/bin:$PATH"
+    export BUNDLE_GEMFILE="$_pw_root/src/Gemfile"
+    export BUNDLE_PATH="$_pw_cache/bundle"
+    if ! bundle check >/dev/null 2>&1; then
+        echo "dev-env: bundle install (one time, or after Gemfile.lock changes)" >&2
+        bundle install --jobs 8 >&2 || return 1
+    fi
+}
+
+_pw_setup
+_pw_status=$?
+unset -f _pw_setup
+unset _pw_root _pw_cache _pw_env
+return $_pw_status 2>/dev/null || exit $_pw_status
